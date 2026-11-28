@@ -193,4 +193,43 @@
   var actualizar = function () { flota.classList.toggle("on", (window.scrollY || 0) > 360 && !m.classList.contains("open")); };
   addEventListener("scroll", actualizar, { passive: true });
   actualizar();
+  /* Igualar tamaño con el botón vecino de la web (alto, relleno, letra, esquinas). */
+  var igualar = function () {
+    d.querySelectorAll(".tl-btn").forEach(function (b) {
+      if (b.classList.contains("tl-flota") || b.closest(".tl-m")) return;
+      var vis = function (x) { return x !== b && !x.classList.contains("tl-btn") && !x.closest(".tl-m") && x.getBoundingClientRect().height > 0; };
+      var p = b.parentElement, ref = null;
+      for (var k = 0; k < 3 && p && !ref; k++, p = p.parentElement) {
+        var c = [].filter.call(p.querySelectorAll('a[class*="btn"], a[class*="cta"], button[class*="btn"]'), vis);
+        if (c.length) ref = c[0];
+      }
+      if (!ref) return;
+      var r = getComputedStyle(ref), h = ref.getBoundingClientRect().height;
+      if (!h || h > 90) return;
+      var st = b.style;
+      st.boxSizing = "border-box";
+      st.height = h + "px";
+      st.minHeight = "0";
+      st.paddingTop = "0";
+      st.paddingBottom = "0";
+      st.paddingLeft = r.paddingLeft;
+      st.paddingRight = r.paddingRight;
+      st.fontSize = r.fontSize;
+      st.fontWeight = r.fontWeight;
+      st.fontFamily = r.fontFamily;
+      st.letterSpacing = r.letterSpacing;
+      st.textTransform = r.textTransform;
+      st.lineHeight = "1";
+      st.borderRadius = r.borderRadius;
+      st.whiteSpace = "nowrap";
+      st.display = "inline-flex";
+      st.alignItems = "center";
+      st.justifyContent = "center";
+      var sv = b.querySelector("svg");
+      if (sv) { var fs = parseFloat(r.fontSize) || 16; sv.style.width = sv.style.height = Math.round(fs * 1.05) + "px"; }
+    });
+  };
+  igualar();
+  addEventListener("resize", function () { clearTimeout(igualar.t); igualar.t = setTimeout(function () { d.querySelectorAll(".tl-btn").forEach(function (b) { b.style.height = ""; }); igualar(); }, 150); });
+  if (d.fonts && d.fonts.ready) d.fonts.ready.then(igualar);
 })();
