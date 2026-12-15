@@ -30,6 +30,8 @@
 /tag/*  /blog/  301
 /category/*  /blog/  301
 /author/*  /la-firma/  301
+/sobre-nosotros/  /la-firma/  301
+/sobre-nosotros  /la-firma/  301
 /legal/*  /blog/  301
 /hipotecas/*  /blog/  301
 /herencias/*  /abogado-herencias-badalona/  301

@@ -36,9 +36,9 @@ export async function onRequest(context) {
     return Response.redirect(target.toString(), 301);
   }
   // Mayúsculas en la ruta: Pages distingue /SERVICIOS/ de /servicios/ y daba 404.
-  if (/[A-Z]/.test(url.pathname) && !/\.[a-z0-9]+$/i.test(url.pathname)) {
+  if (/[A-Z]/.test(url.pathname.replace(/%[0-9A-Fa-f]{2}/g, "")) && !/\.[a-z0-9]+$/i.test(url.pathname)) {
     const __min = new URL(url);
-    __min.pathname = url.pathname.toLowerCase();
+    __min.pathname = url.pathname.replace(/(%[0-9a-fA-F]{2})|[A-Z]+/g, (m, e) => (e ? e.toUpperCase() : m.toLowerCase()));
     return Response.redirect(__min.toString(), 301);
   }
   const __r0 = await context.next();
